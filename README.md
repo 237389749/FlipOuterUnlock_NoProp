@@ -34,6 +34,7 @@
 **SystemUI**
 - `FlashlightHook` — flashlight flip-prompt bypass + direct toggle
 - `ControlCenterHook` — flip control-center COMPACT edit button（移植 MixFlipMod, unlock2 重写）
+- `ClassicControlCenterHook` — classic two-in-one control center（2026-11-30，**default OFF** in NoProp；开关 `ui.classic_cc`；属性 4 的 COMPACT 调优更完整，想试再开）
 - `NotifMenuFixHook` — outer-screen notification menu in normal-phone style
 
 **fliphome**
@@ -56,6 +57,7 @@ onPackageReady:
 ├── AodHook [systemui/aod]       ← 外屏 AOD 多样式 + FlipLinkage 切断（flip2 修"样式选择不生效"; 亮屏 hook 仅 flip1）
 ├── FlashlightHook [systemui]    ← 手电筒直开
 ├── ControlCenterHook [systemui] ← 控制中心 COMPACT 编辑按钮
+├── ClassicControlCenterHook [systemui] ← 经典二合一（默认关）
 ├── NotifMenuFixHook [systemui]  ← 通知菜单普通样式
 ├── SogouInputHook [sogou]       ← 输入法修复
 ├── WidgetRemove [fliphome]      ← 小部件移除
@@ -67,6 +69,8 @@ onPackageReady:
 
 开关已精简（2026-09-19）：只保留「改动会翻转可见行为、需要能单独回退」的开关 + 总开关；
 纯优化项（白名单 / 拦截缓存 / IME / 手电筒 / 控制中心 / 通知菜单 / 最近任务）
+> **2026-11-30 例外：新增 `ui.classic_cc`（默认 0）** —— 经典二合一控制中心，与 unlock2 同码但**默认关**；
+> 想试：`setprop persist.flipunlock.ui.classic_cc 1` + 重启 SystemUI；关掉即回原生 COMPACT。
 **常开、仅受 `enable` 控制**，不再单独设 property（`reboot` 后生效, 无 UI）:
 
 > **2026-10-28 例外：`ui.widget` 恢复为可关，并与全屏联动**（反馈"关闭全屏后小部件没有恢复"）。
@@ -156,6 +160,7 @@ onPackageReady:
 ├── AodHook [systemui/aod]       ← 外屏 AOD 多样式 + FlipLinkage 切断（flip2 修"样式选择不生效"；亮屏 hook 仅 flip1）
 ├── FlashlightHook [systemui]    ← 手电筒直开
 ├── ControlCenterHook [systemui] ← 控制中心 COMPACT 编辑按钮
+├── ClassicControlCenterHook [systemui] ← 经典二合一（默认关）
 ├── NotifMenuFixHook [systemui]  ← 通知菜单普通样式
 ├── SogouInputHook [sogou]       ← 输入法修复
 ├── WidgetRemove [fliphome]      ← 小部件移除
@@ -167,6 +172,8 @@ onPackageReady:
 
 开关已精简（2026-09-19）：只保留「改动会翻转可见行为、需要能单独回退」的开关 + 总开关；
 纯优化项（白名单 / 拦截缓存 / IME / 手电筒 / 控制中心 / 通知菜单 / 最近任务）
+> **2026-11-30 例外：新增 `ui.classic_cc`（默认 0）** —— 经典二合一控制中心，与 unlock2 同码但**默认关**；
+> 想试：`setprop persist.flipunlock.ui.classic_cc 1` + 重启 SystemUI；关掉即回原生 COMPACT。
 **常开、仅受 `enable` 控制**，不再单独设 property（重启生效，无 UI）：
 
 > **2026-10-28 例外：`ui.widget` 恢复为可关，并与全屏联动**（反馈"关闭全屏后小部件没有恢复"）。

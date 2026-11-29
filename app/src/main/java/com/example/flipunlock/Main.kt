@@ -19,6 +19,7 @@ import com.example.flipunlock.hook.system_server.ThirdPartyDisplayRotationHook
 import com.example.flipunlock.hook.systemui.AodHook
 import com.example.flipunlock.hook.systemui.ControlCenterHook
 import com.example.flipunlock.hook.systemui.FlashlightHook
+import com.example.flipunlock.hook.systemui.ClassicControlCenterHook
 import com.example.flipunlock.hook.systemui.NotifMenuFixHook
 import com.example.flipunlock.hook.util.currentProcessName
 import com.example.flipunlock.hook.util.log
@@ -58,6 +59,7 @@ class Main : XposedModule() {
         CutoutAlwaysHook,           // cutout: 全进程空 cutout 构造 → 全局全屏(双机型; 相机走 #2 非 null cutout 防御, 不闪退)
         FlashlightHook,             // systemui: 手电筒(跳弹窗 + setFlipListening 直接 toggle)
         ControlCenterHook,          // systemui: flip 控制中心 COMPACT 编辑按钮 + device center 尺寸(移植 MixFlipMod, unlock2 重写)
+        ClassicControlCenterHook,   // [2026-11-30] 经典二合一控制中心(ui.classic_cc, **默认关**; 属性4 原生 COMPACT 调优更完整)
         NotifMenuFixHook,           // systemui: 外屏通知菜单按普通手机样式(移植 MixFlipMod hookNotification, 补全逻辑链)
         AodHook,                    // systemui: 外屏 AOD(双机型: flip1 亮屏钉 DOZE_AOD + 多样式; flip2 OS4 切断 FlipLinkage 样式替换, 修的"选择样式不生效")
         SogouInputHook,             // ime: 输入法键盘高度/布局修复

@@ -45,6 +45,7 @@ object Config {
         "persist.flipunlock.display.immersive",
         "persist.flipunlock.display.thirdparty_rotation",
         "persist.flipunlock.ui.widget",
+        "persist.flipunlock.ui.classic_cc",
         "persist.flipunlock.devicestate.pin",
         "persist.flipunlock.devicestate.value",
         "persist.flipunlock.app.intercept",
@@ -79,6 +80,9 @@ object Config {
     //     · ui.widget=false          → 小部件恢复 + 全屏也关（避免"全屏但小部件挡触摸"的无意义组合）
     //     · 两者都 true(默认)        → 全屏 + 小部件接管, 与历史行为完全一致
     val uiWidget: Boolean get() = enabled && raw("persist.flipunlock.ui.widget", true)
+    // ClassicControlCenterHook(经典二合一控制中心, 2026-11-30)开关 —— NoProp 默认 **false**
+    //   想试就 setprop persist.flipunlock.ui.classic_cc 1 + 重启；unlock2 侧同名开关默认 true。
+    val classicControlCenter: Boolean get() = enabled && raw("persist.flipunlock.ui.classic_cc", false)
 
     /** 全屏与小部件接管的唯一有效闸门（两者联动, 不可分离）。 */
     val fullscreenActive: Boolean get() = displayFullscreen && uiWidget

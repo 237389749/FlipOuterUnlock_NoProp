@@ -18,8 +18,8 @@ android {
         applicationId = "com.example.flipunlock"
         minSdk = 33
         targetSdk = 36
-        versionCode = 22
-        versionName = "3.11-noprop"
+        versionCode = 23
+        versionName = "3.12-noprop"
     }
 
     buildTypes {
